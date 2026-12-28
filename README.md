@@ -2,7 +2,9 @@
 
 A server-rendered checkout with multiple payment methods, built as a production-style fintech frontend.
 
-**Stack:** Next.js 16 (App Router, Partial Prerendering) · React 19 · MUI 9 · Fastify 5 BFF · Zod contracts shared end to end · Postgres + Drizzle · Vitest · GitHub Actions · Vercel + Render + Neon
+**Live demo:** https://paycheckout-chi.vercel.app (test card `4242 4242 4242 4242` is approved, `4000 0000 0000 0002` is declined)
+
+**Stack:** Next.js 16 (App Router, Partial Prerendering) · React 19 · MUI 9 · Fastify 5 BFF · Zod contracts shared end to end · Postgres + Drizzle · Vitest · GitHub Actions · Vercel + Neon
 
 <p>
   <img src="docs/checkout-declined.png" alt="Checkout page showing a declined card with an inline error, payment method selector and order summary" width="640">
@@ -70,21 +72,21 @@ Everything below fits in the free tiers. Deploy in this order: database, API, we
 
 To run it locally instead: `DATABASE_URL=... pnpm --filter @paycheckout/api db:migrate`.
 
-### 2. API on Render
+### 2. API on Vercel
 
-1. At [render.com](https://render.com): **New → Blueprint**, then pick this repo. Render reads `render.yaml` and builds `apps/api/Dockerfile`.
-2. Fill in the two prompted variables:
-   - `DATABASE_URL`: the Neon string. Leave it empty to run on the in-memory store.
-   - `CORS_ORIGIN`: your Vercel URL. The browser never calls the API directly, so this is a safety net only.
-3. When it's live, check `https://<your-api>.onrender.com/health` returns `{"status":"ok"}`.
+The API runs as one Vercel function. `apps/api/scripts/build-vercel.mjs` bundles Fastify, Drizzle and the contracts package into a single file using the Build Output API, and `apps/api/vercel.json` points Vercel at it.
 
-Render free instances sleep after inactivity, so the first request can take around 30 seconds.
+1. At [vercel.com](https://vercel.com): **Add New → Project**, import this repo, and set **Root Directory** to `apps/api`.
+2. Add `DATABASE_URL` (the Neon string). It's required here: serverless instances don't share memory, so the in-memory store would lose sessions.
+3. Deploy, then check `https://<your-api>.vercel.app/health` returns `{"status":"ok"}`.
+
+Prefer a long-running server? `render.yaml` deploys the same API from `apps/api/Dockerfile` to [Render](https://render.com) instead.
 
 ### 3. Web on Vercel
 
 1. At [vercel.com](https://vercel.com): **Add New → Project**, then import this repo.
 2. Set **Root Directory** to `apps/web`. Vercel detects Next.js and pnpm.
-3. Add the environment variable `API_URL` = `https://<your-api>.onrender.com`.
+3. Add the environment variable `API_URL` = `https://<your-api>.vercel.app`.
 4. Click **Deploy**. Every push to `main` redeploys, and every PR gets a preview URL.
 
 ### 4. CI
