@@ -23,6 +23,7 @@
     "@paycheckout/contracts": "workspace:*",
     "@types/node": "^22",
     "drizzle-kit": "^0.31.11",
+    "esbuild": "^0.18.20",
     "tsup": "^8.5.1",
     "tsx": "^4.23.16",
     "typescript": "^5.9.3",

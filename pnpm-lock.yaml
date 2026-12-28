@@ -35,6 +35,9 @@ importers:
       drizzle-kit:
         specifier: ^0.31.11
         version: 0.31.11
+      esbuild:
+        specifier: ^0.18.20
+        version: 0.18.20
       tsup:
         specifier: ^8.5.1
         version: 8.5.1(postcss@8.5.35)(tsx@4.23.16)(typescript@5.9.3)
@@ -46,7 +49,7 @@ importers:
         version: 5.9.3
       vitest:
         specifier: ^4.1.6
-        version: 4.1.12(@types/node@22.20.8)(jsdom@29.1.1)(vite@8.4.3(@types/node@22.20.8)(esbuild@0.27.7)(tsx@4.23.16))
+        version: 4.1.12(@types/node@22.20.8)(jsdom@29.1.1)(vite@8.4.3(@types/node@22.20.8)(esbuild@0.18.20)(tsx@4.23.16))
 
   apps/web:
     dependencies:
@@ -5248,13 +5251,13 @@ snapshots:
     optionalDependencies:
       vite: 8.4.3(@types/node@20.19.43)(esbuild@0.28.2)(tsx@4.23.16)
 
-  '@vitest/mocker@4.1.12(vite@8.4.3(@types/node@22.20.8)(esbuild@0.27.7)(tsx@4.23.16))':
+  '@vitest/mocker@4.1.12(vite@8.4.3(@types/node@22.20.8)(esbuild@0.18.20)(tsx@4.23.16))':
     dependencies:
       '@vitest/spy': 4.1.12
       estree-walker: 3.0.3
       magic-string: 0.30.21
     optionalDependencies:
-      vite: 8.4.3(@types/node@22.20.8)(esbuild@0.27.7)(tsx@4.23.16)
+      vite: 8.4.3(@types/node@22.20.8)(esbuild@0.18.20)(tsx@4.23.16)
 
   '@vitest/mocker@4.1.12(vite@8.4.3(@types/node@22.20.8)(esbuild@0.28.2)(tsx@4.23.16))':
     dependencies:
@@ -7419,7 +7422,7 @@ snapshots:
       napi-windows-process-start-time: 0.1.0
       tsx: 4.23.16
 
-  vite@8.4.3(@types/node@22.20.8)(esbuild@0.27.7)(tsx@4.23.16):
+  vite@8.4.3(@types/node@22.20.8)(esbuild@0.18.20)(tsx@4.23.16):
     dependencies:
       lightningcss: 1.33.0
       picomatch: 4.0.7
@@ -7428,7 +7431,7 @@ snapshots:
       tinyglobby: 0.2.17
     optionalDependencies:
       '@types/node': 22.20.8
-      esbuild: 0.27.7
+      esbuild: 0.18.20
       fsevents: 2.3.3
       napi-windows-process-start-time: 0.1.0
       tsx: 4.23.16
@@ -7475,10 +7478,10 @@ snapshots:
     transitivePeerDependencies:
       - msw
 
-  vitest@4.1.12(@types/node@22.20.8)(jsdom@29.1.1)(vite@8.4.3(@types/node@22.20.8)(esbuild@0.27.7)(tsx@4.23.16)):
+  vitest@4.1.12(@types/node@22.20.8)(jsdom@29.1.1)(vite@8.4.3(@types/node@22.20.8)(esbuild@0.18.20)(tsx@4.23.16)):
     dependencies:
       '@vitest/expect': 4.1.12
-      '@vitest/mocker': 4.1.12(vite@8.4.3(@types/node@22.20.8)(esbuild@0.27.7)(tsx@4.23.16))
+      '@vitest/mocker': 4.1.12(vite@8.4.3(@types/node@22.20.8)(esbuild@0.18.20)(tsx@4.23.16))
       '@vitest/pretty-format': 4.1.12
       '@vitest/runner': 4.1.12
       '@vitest/snapshot': 4.1.12
@@ -7495,7 +7498,7 @@ snapshots:
       tinyexec: 1.5.1
       tinyglobby: 0.2.17
       tinyrainbow: 3.2.1
-      vite: 8.4.3(@types/node@22.20.8)(esbuild@0.27.7)(tsx@4.23.16)
+      vite: 8.4.3(@types/node@22.20.8)(esbuild@0.18.20)(tsx@4.23.16)
       why-is-node-running: 2.3.0
     optionalDependencies:
       '@types/node': 22.20.8
